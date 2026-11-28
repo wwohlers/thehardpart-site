@@ -1,21 +1,17 @@
 # The Hard Part — website
 
-Static landing page for *The Hard Part* podcast, hosted on Cloudflare Pages.
+Landing page for *The Hard Part* podcast, deployed as a Cloudflare Worker with static assets.
 
-- `index.html` — the whole site (brand, searchable episode list, host).
-- `bill.jpg` — host photo.
-- `functions/episodes.json.js` — Pages Function that reads the RSS feed and serves `/episodes.json`, cached for 30 minutes. New episodes appear automatically; no redeploy needed.
+- `public/` — the site: `index.html` (brand, searchable episode list, host) and `bill.jpg`.
+- `src/worker.js` — serves `/episodes.json` from the podcast RSS feed (cached 30 min at the edge); everything else is served from `public/`. New episodes appear automatically, no redeploy needed.
+- `wrangler.jsonc` — Worker config.
 
-## Deploy (one time)
+## Deploy
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo.
-2. Build settings: framework preset **None**, build command empty, output directory `/`.
-3. Optional: Custom domains → add your domain.
-
-Every push to `main` redeploys.
+Connected to Cloudflare Workers Builds: every push to `main` runs `npx wrangler deploy`.
 
 ## Local preview
 
 ```
-npx wrangler pages dev .
+npx wrangler dev
 ```

@@ -1,6 +1,7 @@
-// Cloudflare Pages Function: GET /episodes.json
-// Reads the podcast RSS feed and returns a compact JSON list of episodes.
-// Cached at the edge for 30 minutes, so new episodes appear without a redeploy.
+// Cloudflare Worker for The Hard Part site.
+// Static files in /public are served by the assets binding.
+// GET /episodes.json reads the podcast RSS feed and returns a compact JSON list,
+// cached at the edge for 30 minutes, so new episodes appear without a redeploy.
 
 const FEED = "https://anchor.fm/s/119e301b0/podcast/rss";
 const TTL = 1800;
@@ -31,7 +32,7 @@ const summarize = (html) => {
   return firstPara.length > 320 ? firstPara.slice(0, 317).replace(/\s+\S*$/, "") + "…" : firstPara;
 };
 
-export async function onRequestGet() {
+async function episodesJson() {
   try {
     const res = await fetch(FEED, { cf: { cacheTtl: TTL, cacheEverything: true } });
     if (!res.ok) throw new Error(`feed ${res.status}`);
@@ -67,3 +68,13 @@ export async function onRequestGet() {
     });
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/episodes.json" && request.method === "GET") {
+      return episodesJson();
+    }
+    return env.ASSETS.fetch(request);
+  },
+};
