@@ -2,7 +2,8 @@
 
 Static landing page for *The Hard Part* podcast, hosted on Cloudflare Pages.
 
-- `index.html` — the whole site (brand, thesis, searchable episode list, host).
+- `index.html` — the whole site (brand, searchable episode list, host).
+- `bill.jpg` — host photo.
 - `functions/episodes.json.js` — Pages Function that reads the RSS feed and serves `/episodes.json`, cached for 30 minutes. New episodes appear automatically; no redeploy needed.
 
 ## Deploy (one time)
