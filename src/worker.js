@@ -72,6 +72,10 @@ async function episodesJson() {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === "www.thehardpart.io") {
+      url.hostname = "thehardpart.io";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/episodes.json" && request.method === "GET") {
       return episodesJson();
     }

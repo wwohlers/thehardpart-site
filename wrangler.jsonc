@@ -6,6 +6,12 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    // Run the Worker before serving files so www can redirect to the bare domain.
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "thehardpart.io", "custom_domain": true },
+    { "pattern": "www.thehardpart.io", "custom_domain": true }
+  ]
 }
